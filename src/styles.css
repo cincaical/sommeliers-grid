@@ -1,0 +1,260 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap");
+
+:root {
+  --burgundy: #6b1a2a;
+  --creme: #fdfbf7;
+  --gold: #a67c00;
+  --ink: #2d2926;
+}
+
+body {
+  background: var(--creme);
+  color: var(--burgundy);
+  font-family: "Courier Prime", monospace; /* Typewriter base */
+  margin: 0;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.editorial-title {
+  font-family: "Playfair Display", serif;
+  font-size: 4rem;
+  font-weight: 900;
+  font-style: italic;
+  margin: 0;
+  letter-spacing: -2px;
+}
+
+.streak-tag {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border-bottom: 1px solid var(--burgundy);
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  opacity: 0.5;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.stat-bar {
+  display: flex;
+  gap: 50px;
+  margin-bottom: 40px;
+  border-top: 1px solid rgba(107, 26, 42, 0.2);
+  border-bottom: 1px solid rgba(107, 26, 42, 0.2);
+  padding: 15px 0;
+  width: 100%;
+  max-width: 800px;
+  justify-content: center;
+}
+
+.stat-box {
+  text-align: center;
+}
+.stat-val {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+}
+.stat-lab {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 120px repeat(3, 1fr);
+  gap: 15px;
+  width: 100%;
+  max-width: 850px;
+}
+
+.col-label {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-weight: bold;
+  border-bottom: 2px solid var(--burgundy);
+  padding-bottom: 10px;
+}
+
+.row-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 15px;
+  font-size: 0.8rem;
+  text-align: right;
+  border-right: 2px solid var(--burgundy);
+}
+
+.cell {
+  aspect-ratio: 1/1;
+  background: #fff;
+  border: 1px solid rgba(107, 26, 42, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 2rem;
+  color: rgba(107, 26, 42, 0.05);
+  transition: 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.cell:hover {
+  border-color: var(--gold);
+  background: #fafafa;
+}
+.cell.active {
+  outline: 3px solid var(--gold);
+  z-index: 10;
+}
+
+.wine-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+}
+
+.bottle {
+  height: 70%;
+  object-fit: contain;
+  filter: sepia(0.2);
+}
+
+.wine-info {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wine-name {
+  font-size: 0.7rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.wine-rarity {
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.6rem;
+  padding: 1px 4px;
+  align-self: center;
+}
+
+.input-wrap {
+  margin-top: 40px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.input-wrap label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  opacity: 0.7;
+}
+
+.flex {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-family: inherit;
+  outline: none;
+}
+
+button {
+  background: var(--burgundy);
+  color: var(--creme);
+  border: none;
+  padding: 0 25px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--creme);
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 5px double var(--burgundy);
+  padding: 40px;
+  text-align: center;
+}
+
+.rarity-highlight {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.summary {
+  text-align: left;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+}
+
+.sum-row {
+  margin-bottom: 25px;
+}
+
+.tag-list {
+  margin-top: 8px;
+}
+
+.tag {
+  display: inline-block;
+  background: rgba(107, 26, 42, 0.05);
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  margin: 3px;
+  border-radius: 3px;
+}
+
+.reset {
+  margin-top: 30px;
+  padding: 15px 40px;
+}
